@@ -15,6 +15,7 @@ export interface SplitTextProps {
   as?: HeadingTag;
   splitBy?: 'words' | 'chars';
   trigger?: 'mount' | 'scroll';
+  align?: 'left' | 'center';
   delay?: number;
   stagger?: number;
   duration?: number;
@@ -26,6 +27,7 @@ export function SplitText({
   as: Component = 'h2',
   splitBy = 'words',
   trigger = 'scroll',
+  align = 'left',
   delay = 0,
   stagger = 0.028,
   duration = 0.56,
@@ -76,7 +78,12 @@ export function SplitText({
     <div ref={containerRef} className="max-w-full">
       <Component className={className}>
         <span className="sr-only">{text}</span>
-        <span aria-hidden="true" className="inline-flex flex-wrap justify-inherit gap-x-[0.26em]">
+        <span
+          aria-hidden="true"
+          className={`inline-flex flex-wrap gap-x-[0.26em] ${
+            align === 'center' ? 'justify-center' : 'justify-start'
+          }`}
+        >
           {words.map((word, wordIndex) => {
             if (splitBy === 'words') {
               return (

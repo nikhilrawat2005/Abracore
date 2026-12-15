@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from 'react';
 import { DIFFERENTIATORS, VISION_MISSION } from '../data/abracoreContent';
 import { useSectionReveal } from '../hooks/useSectionReveal';
@@ -43,7 +45,7 @@ export function WhyAndVisionSection() {
                     {item.description}
                   </p>
                 </div>
-                <div className="mt-6 h-[2px] w-10 bg-[#C89D3C] transition-all duration-300 group-hover:w-16" />
+                <div className="mt-6 h-[2px] w-10 bg-[#C89D3C] transition-[width] duration-300 group-hover:w-16" />
               </div>
             </SpotlightCard>
           ))}

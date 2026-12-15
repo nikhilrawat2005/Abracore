@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';

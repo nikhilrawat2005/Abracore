@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { type PartnershipCorridor } from '../data/abracoreContent';

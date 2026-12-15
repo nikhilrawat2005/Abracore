@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -18,7 +20,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex h-[100dvh] min-h-[680px] flex-col justify-between overflow-hidden bg-[#0F233C] text-[#FAF8F5] [clip-path:inset(0)]"
+      className="relative flex min-h-[100dvh] flex-col justify-between overflow-x-clip bg-[#0F233C] text-[#FAF8F5] [clip-path:inset(0)]"
     >
       {/* Fixed Viewport-Stationary Ambient Industrial Video (clipped inside #home) */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -59,36 +61,36 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       </div>
 
       {/* Foreground Content (Choreographed via App Intro Timeline) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-28 lg:px-10 lg:pb-12">
-        <div className="my-auto max-w-3xl py-4">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 pb-6 pt-20 sm:px-6 sm:pb-8 sm:pt-24 lg:px-10 lg:pb-10 lg:pt-24">
+        <div className="my-auto max-w-3xl py-2 sm:py-3">
           <h1
             data-hero-enter-left
-            className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-[#FAF8F5] sm:text-5xl lg:text-[4rem]"
+            className="font-display text-[1.875rem] font-semibold leading-[1.08] tracking-[-0.025em] text-[#FAF8F5] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]"
           >
             {HERO_CONTENT.headline}
           </h1>
 
           <p
             data-hero-enter-left
-            className="mt-6 max-w-2xl border-l-2 border-[#C89D3C] pl-4 text-base font-medium leading-relaxed text-[#FAF8F5] sm:mt-7 sm:text-lg"
+            className="mt-4 max-w-2xl border-l-2 border-[#C89D3C] pl-4 text-sm font-medium leading-relaxed text-[#FAF8F5] sm:mt-6 sm:text-lg"
           >
             {COMPANY.tagline}
           </p>
 
           <p
             data-hero-enter-left
-            className="mt-5 max-w-2xl text-sm leading-relaxed text-[#D1D9E6] sm:mt-6 sm:text-base"
+            className="mt-3.5 max-w-2xl text-sm leading-relaxed text-[#D1D9E6] sm:mt-5 sm:text-base"
           >
             {HERO_CONTENT.description}
           </p>
           <p
             data-hero-enter-left
-            className="mt-3 max-w-2xl text-sm leading-relaxed text-[#D1D9E6]/90 sm:text-base"
+            className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#D1D9E6]/90 sm:mt-3 sm:text-base"
           >
             {HERO_CONTENT.subDescription}
           </p>
 
-          <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-4 sm:mt-8">
+          <div data-hero-fade className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7 sm:gap-4">
             <MagneticButton
               href="#solutions"
               variant="gold"

@@ -1,3 +1,5 @@
+"use client";
+
 import { useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { INDUSTRIES, INDUSTRIES_INTRO } from '../data/abracoreContent';
@@ -92,7 +94,7 @@ export function IndustriesSection() {
           {/* Sticky / Aligned Sector Visual Preview Panel */}
           <div className="reveal-media lg:col-span-5">
             <div className="flex h-full flex-col justify-between overflow-hidden rounded-sm border border-[#0F233C]/15 bg-[#0F233C] text-[#FAF8F5]">
-              <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#0F233C] lg:min-h-[320px] lg:flex-1">
+              <div className="relative aspect-[16/11] min-h-[260px] w-full overflow-hidden bg-[#0F233C] sm:min-h-[320px] lg:flex-1">
                 {uniqueImages.map((img) => {
                   const isCurrent = img.src === activeSector.previewImage;
                   return (

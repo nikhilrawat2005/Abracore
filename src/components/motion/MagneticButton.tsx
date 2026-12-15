@@ -72,7 +72,7 @@ export function MagneticButton({
     rawY.set(0);
   };
 
-  const sharedClasses = `inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap px-6 py-3 text-sm cursor-pointer select-none transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${radiusClassName} ${className}`;
+  const sharedClasses = `inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap px-6 py-3 text-sm cursor-pointer select-none transition-[transform,background-color,border-color,color,opacity] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${radiusClassName} ${className}`;
 
   return (
     <motion.div

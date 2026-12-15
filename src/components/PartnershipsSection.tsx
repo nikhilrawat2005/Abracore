@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from 'react';
 import { Globe2 } from 'lucide-react';
 import { motion } from 'motion/react';

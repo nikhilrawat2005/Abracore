@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -25,7 +27,12 @@ export function ApproachSection() {
     const ctx = gsap.context(() => {
       if (!sectionRef.current) return;
 
-      if (isDesktop && progressBarRef.current) {
+      const canPinDesktop =
+        isDesktop &&
+        window.innerHeight >= 760 &&
+        sectionRef.current.getBoundingClientRect().height + 64 <= window.innerHeight;
+
+      if (canPinDesktop && progressBarRef.current) {
         gsap.fromTo(
           progressBarRef.current,
           { scaleX: 0 },
@@ -37,7 +44,29 @@ export function ApproachSection() {
               pin: true,
               anticipatePin: 1,
               start: 'top 64px',
-              end: '+=1800',
+              end: '+=1600',
+              scrub: 0.25,
+              onUpdate: (self) => {
+                const idx = Math.min(
+                  APPROACH_STEPS.length - 1,
+                  Math.floor(self.progress * APPROACH_STEPS.length)
+                );
+                setActiveStep(idx);
+              },
+            },
+          }
+        );
+      } else if (isDesktop && progressBarRef.current) {
+        gsap.fromTo(
+          progressBarRef.current,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 72%',
+              end: 'bottom 60%',
               scrub: 0.25,
               onUpdate: (self) => {
                 const idx = Math.min(
@@ -86,7 +115,7 @@ export function ApproachSection() {
     <section
       ref={sectionRef}
       id="approach"
-      className="relative z-10 scroll-mt-16 border-t border-[#E5E2DC] bg-[#FAF8F5] py-16 text-[#3A3F4B] sm:py-24"
+      className="relative z-10 scroll-mt-16 border-t border-[#E5E2DC] bg-[#FAF8F5] py-16 text-[#3A3F4B] sm:py-20 lg:py-14"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl">

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -105,18 +107,19 @@ export function VerticalsSection({ onNavigate }: VerticalsSectionProps) {
       className="relative z-10 scroll-mt-16 border-t border-[#E5E2DC] bg-[#FAF8F5] pb-20 text-[#181A1F] sm:pb-28"
     >
       {/* Sticky Desktop Header Lock: Single-line Heading + Centered Pills stay pinned below Fixed Navbar */}
-      <div className="border-b border-[#E5E2DC] bg-[#FAF8F5] pt-10 pb-7 lg:sticky lg:top-[64px] lg:z-20 lg:pt-7 lg:pb-5">
+      <div className="border-b border-[#E5E2DC] bg-[#FAF8F5] pt-10 pb-6 lg:sticky lg:top-[64px] lg:z-20 lg:pt-5 lg:pb-4">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex w-full flex-col items-center text-center">
             <SplitText
               text="Our Four Integrated Engineering & Safety Verticals"
               as="h2"
               splitBy="words"
-              className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:whitespace-nowrap lg:text-[clamp(1.75rem,2.6vw,2.55rem)] lg:leading-[1.12]"
+              align="center"
+              className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#181A1F] sm:text-4xl lg:text-[clamp(1.75rem,2.4vw,2.45rem)] lg:leading-[1.12]"
             />
-            <div className="reveal-rule mx-auto mt-3.5 h-[2px] w-14 bg-[#C89D3C]" />
+            <div className="reveal-rule mx-auto mt-3 h-[2px] w-14 bg-[#C89D3C]" />
 
-            <div className="reveal-item mx-auto mt-5 flex flex-wrap justify-center gap-2.5">
+            <div className="reveal-item mx-auto mt-4 flex flex-wrap justify-center gap-2.5">
               {BUSINESS_VERTICALS.map((v, idx) => {
                 const isSelected = idx === activeIndex;
                 return (
@@ -254,8 +257,8 @@ export function VerticalsSection({ onNavigate }: VerticalsSectionProps) {
           {/* Right Sticky Visual Stage: Stationary Curtain Wipe (clip-path) Synchronized 1:1 with Left Cards */}
           {isDesktop && (
             <div className="hidden lg:col-span-6 lg:block">
-              <div className="sticky top-[244px] pb-8">
-                <div className="reveal-media relative h-[460px] overflow-hidden rounded-sm border border-[#0F233C]/15 bg-[#0F233C] xl:h-[510px]">
+              <div className="sticky top-[224px] pb-6">
+                <div className="reveal-media relative h-[min(460px,calc(100dvh-256px))] min-h-[340px] overflow-hidden rounded-sm border border-[#0F233C]/15 bg-[#0F233C] xl:h-[min(510px,calc(100dvh-264px))]">
                   {BUSINESS_VERTICALS.map((vertical, idx) => (
                     <div
                       key={vertical.id}

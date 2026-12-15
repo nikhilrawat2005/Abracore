@@ -141,7 +141,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div ref={rootRef} className="min-h-screen bg-[#FAF8F5] text-[#181A1F]">
+      <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#FAF8F5] text-[#181A1F]">
         <ScrollProgressRail />
         <Navbar activeSection={activeHref} onNavigate={handleNavigate} />
       <main>
