@@ -1,0 +1,151 @@
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
+import { COMPANY } from '../data/abracoreContent';
+import { PerimeterFillButton } from './PerimeterFillButton';
+
+const NAV_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Solutions', href: '#solutions' },
+  { label: 'Industries', href: '#industries' },
+  { label: 'Approach', href: '#approach' },
+  { label: 'Partnerships', href: '#partnerships' },
+  { label: 'Contact Us', href: '#contact' },
+];
+
+const DESKTOP_NAV_ITEM_SIZE =
+  'h-10 w-[124px] px-3 text-sm font-semibold whitespace-nowrap';
+
+interface NavbarProps {
+  activeSection: string | null;
+  onNavigate: (href: string) => void;
+}
+
+export function Navbar({ activeSection, onNavigate }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const next = latest > 24;
+    if (next !== scrolled) setScrolled(next);
+  });
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(href);
+  };
+
+  return (
+    <header
+      data-intro-nav
+      className={`fixed left-0 right-0 top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
+        scrolled
+          ? 'border-[#E5E2DC]/90 bg-[#FAF8F5]/95 shadow-[0_6px_24px_-12px_rgba(15,35,60,0.14)] backdrop-blur-md'
+          : 'border-[#E5E2DC] bg-[#FAF8F5]'
+      }`}
+    >
+      <div className="flex w-full items-center justify-between px-6 py-3 lg:px-10">
+        {/* Left-Edge Brand Mark */}
+        <a
+          href="#home"
+          onClick={(e) => handleLinkClick(e, '#home')}
+          className="flex h-10 shrink-0 items-center gap-2.5 rounded-sm bg-[#0F233C] px-3.5 text-[#FAF8F5] transition-colors hover:bg-[#173152]"
+          aria-label={COMPANY.name}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <polygon
+              points="18,2 32,10 32,26 18,34 4,26 4,10"
+              stroke="#C89D3C"
+              strokeWidth="2.2"
+              fill="none"
+            />
+            <polygon points="18,9 26,24 10,24" stroke="#FAF8F5" strokeWidth="1.8" fill="none" />
+          </svg>
+          <span className="font-display text-sm font-bold tracking-tight text-[#FAF8F5]">
+            Abracore Global
+          </span>
+        </a>
+
+        {/* Right-Aligned Editorial Navigation Links with Scroll-Spy Border-Draw & Fill */}
+        <nav
+          className="ml-auto hidden items-center gap-2 lg:flex xl:gap-3.5"
+          aria-label="Primary navigation"
+        >
+          {NAV_LINKS.map((item) => (
+            <PerimeterFillButton
+              key={item.href}
+              as="a"
+              href={item.href}
+              active={activeSection === item.href}
+              ariaCurrent={activeSection === item.href ? 'location' : undefined}
+              onClick={(e) => handleLinkClick(e as React.MouseEvent<HTMLAnchorElement>, item.href)}
+              radius={4}
+              inactiveUnderline
+              className={`${DESKTOP_NAV_ITEM_SIZE} justify-center`}
+              inactiveClassName="text-[#181A1F] hover:text-[#0F233C]"
+            >
+              <span className="flex w-full items-center justify-center">{item.label}</span>
+            </PerimeterFillButton>
+          ))}
+        </nav>
+
+        {/* Mobile Menu Trigger */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#E5E2DC] bg-white text-[#0F233C] transition-colors hover:border-[#C89D3C] lg:hidden"
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-[#E5E2DC] bg-[#FAF8F5] lg:hidden"
+          >
+            <nav className="flex flex-col gap-2 px-6 py-4" aria-label="Mobile navigation">
+              {NAV_LINKS.map((item, idx) => {
+                const isActive = activeSection === item.href;
+                return (
+                  <motion.a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleLinkClick(e, item.href)}
+                    aria-current={isActive ? 'location' : undefined}
+                    initial={{ x: -12, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ duration: 0.24, delay: idx * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                    className={`flex min-h-[44px] items-center rounded-[4px] px-3.5 text-sm font-medium transition-colors duration-200 ${
+                      isActive
+                        ? 'bg-[#0F233C] text-[#FAF8F5]'
+                        : 'text-[#181A1F] hover:bg-white hover:text-[#0F233C]'
+                    }`}
+                  >
+                    {item.label}
+                  </motion.a>
+                );
+              })}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
